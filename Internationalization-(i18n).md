@@ -93,12 +93,8 @@ With the application initialized with your cultures, setup your application to d
 ```typescript
 // app.tsx
 
-useEffect(() => {
-
-    const cultureCode = LocalizationUtils.detectCultureCode();
-    ServiceUtils.configureCultureCode(cultureCode);
-
-});
+const cultureCode = LocalizationUtils.detectCultureCode();
+ServiceUtils.configureCultureCode(cultureCode);
 ```
 
 ## Translate your application!
