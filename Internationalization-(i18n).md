@@ -109,3 +109,11 @@ import { LocalizationUtils } from "andculturecode-javascript-core";
 
 <h1>{LocalizationUtils.t("createAnAccount")</h1>
 ```
+
+### Key naming strategy
+1. Keep them as short as possible without over-abbreviating (same as any variable naming) to ease use
+1. Avoid namespacing keys unless there is a strong argument for it (conflict with existing key that has different copy/cannot be used, etc.)
+1. Err on the side of leveraging generic keys w/ interpolation *first*, and let the professional translators determine which copy might need to be modified due to sentence structure/grammar
+1. Try to look in the english translation file to find similar messaging that can be reused before adding a specialized key
+1. For pluralizing words, use the `_plural` key suffix. You can then pass in an object with a `count` property during translation, and i18next will know whether to use the singular key or plural key. See [i18next - Plurals](https://www.i18next.com/translation-function/plurals)
+    - `t("result", { count: objects.length });` will render `result_plural` if `objects.length > 1`
